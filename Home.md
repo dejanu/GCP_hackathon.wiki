@@ -11,6 +11,11 @@ gcloud config set project hack-disability3
 
 ```
 
+# Enable API:
+```bash
+gcloud services enable texttospeech.googleapis.com
+```
+
 
 * Create k8s cluster:
 
