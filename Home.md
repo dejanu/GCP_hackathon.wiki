@@ -1,5 +1,16 @@
 Welcome to the GCP_notes wiki!
 
+* Check gcp project:
+```bash
+gcloud config list project
+```
+
+# Switch gcp project:
+```bash
+gcloud config set project hack-disability3
+
+```
+
 
 * Create k8s cluster:
 
