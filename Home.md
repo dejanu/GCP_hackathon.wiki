@@ -11,6 +11,11 @@ gcloud config set project hack-disability3
 
 ```
 
+# Get project id:
+```bash
+export PROJECT_ID=$(gcloud config get-value core/project)
+```
+
 # Enable API:
 ```bash
 gcloud services enable texttospeech.googleapis.com
