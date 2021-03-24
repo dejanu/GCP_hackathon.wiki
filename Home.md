@@ -1,21 +1,25 @@
 Welcome to the GCP_notes wiki!
 
-* Check gcp project:
+
+* list/set gcp project:
 ```bash
+gcloud projects create <PROJECT_ID> --organization=<ORGANIZATION_ID>
 gcloud config list project
-```
-
-# Switch gcp project:
-```bash
-gcloud config set project hack-disability3
-
+gcloud config set project <my-project>
 ```
 
 # Get project id:
 ```bash
 export PROJECT_ID=$(gcloud config get-value core/project)
 ```
+# Get/Set compute zone/region:
+```bash
+gcloud config get-value compute/region
+gcloud config get-value compute/zone
 
+gcloud config set compute/zone us-east1-d
+gcloud config set compute/region us-east1
+```
 # Enable API:
 ```bash
 gcloud services enable texttospeech.googleapis.com
@@ -31,6 +35,11 @@ gcloud container clusters create hello-world \
                 --zone us-central1-a
 ```
 
+# list k8s cluster
+```bash
+gcloud container clusters list
+```
+
 * Create deployment:
 ```bash
 kubectl create deployment hello-node \
@@ -42,5 +51,15 @@ kubectl create deployment hello-node \
 ```bash
 kubectl expose deployment hello-node --type="LoadBalancer" --port=8080
 
+```
+
+# Get external IP, nodes, pods
+```bash
+
+kubectl get service
+kubectl get deployments
+kubectl get nodes
+kubectl get pods
+kubectl get pods -o=jsonpath='{range .items[*]}{"\n"}{.metadata.name}{":\t"}{range .spec.containers[*]}{.image}{", "}{end}{end}' |sort
 ```
 
