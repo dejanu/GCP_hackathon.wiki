@@ -1,18 +1,18 @@
 Welcome to the GCP_notes wiki!
 
 
-* list/set gcp project:
+### list/set gcp project:
 ```bash
 gcloud projects create <PROJECT_ID> --organization=<ORGANIZATION_ID>
 gcloud config list project
 gcloud config set project <my-project>
 ```
 
-# Get project id:
+### Get project id:
 ```bash
 export PROJECT_ID=$(gcloud config get-value core/project)
 ```
-# Get/Set compute zone/region:
+### Get/Set compute zone/region:
 ```bash
 gcloud config get-value compute/region
 gcloud config get-value compute/zone
@@ -20,13 +20,13 @@ gcloud config get-value compute/zone
 gcloud config set compute/zone us-east1-d
 gcloud config set compute/region us-east1
 ```
-# Enable API:
+### Enable API:
 ```bash
 gcloud services enable texttospeech.googleapis.com
 ```
 
 
-* Create k8s cluster:
+### Create k8s cluster:
 
 ```bash
 gcloud container clusters create hello-world \
@@ -35,25 +35,31 @@ gcloud container clusters create hello-world \
                 --zone us-central1-a
 ```
 
-# list k8s cluster
+### list k8s cluster
 ```bash
 gcloud container clusters list
 ```
 
-* Create deployment:
+###  Create deployment:
 ```bash
 kubectl create deployment hello-node \
     --image=gcr.io/PROJECT_ID/IMAGE_NAME:TAG
 
 ```
 
-* Create service:
+### Create service:
 ```bash
 kubectl expose deployment hello-node --type="LoadBalancer" --port=8080
 
 ```
 
-# Get external IP, nodes, pods
+### Create deployment and service imperative:
+```bash
+kubectl create -f deployment.yaml
+kubectl create -f service.yaml
+```
+
+###  Get external IP, nodes, pods
 ```bash
 
 kubectl get service
