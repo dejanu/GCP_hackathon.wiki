@@ -2,22 +2,25 @@ GCP cheatsheet
 
 **gcloud SDK**
 ```bash
-
-
-
-### list/set gcp project:
+## Cloud Shell is a VM that with gcloud sdk
+sudo apt-get install google-cloud-sdk
+gcloud beta interactive
+gcloud compute project-info describe --project $(gcloud config get-value core/project)
+gcloud components list
+```
+**List/set gcp project**
 ```bash
 gcloud projects create <PROJECT_ID> --organization=<ORGANIZATION_ID>
 gcloud config list project
 gcloud config set project <my-project>
 ```
-
-### Get project id:
+**Get project id**
 ```bash
 export PROJECT_ID=$(gcloud config get-value core/project)
 export PROJECT=$(gcloud info --format='value(config.project)')
 ```
-### Get/Set compute zone/region:
+
+**Get/Set compute zone/region**
 ```bash
 gcloud config get-value compute/region
 gcloud config get-value compute/zone
@@ -25,52 +28,97 @@ gcloud config get-value compute/zone
 gcloud config set compute/zone us-east1-d
 gcloud config set compute/region us-east1
 ```
-### Enable API:
+**Enable API**
 ```bash
 gcloud services enable texttospeech.googleapis.com
 ```
 
+***
 
-### Create k8s cluster:
+## Compute Engine (Iaas)
+
+**create VM's**
+```bash
+# create compute instances Linux (Debian,Ubuntu, Suse, Red Hat, CoreOS) and Windows Server, on Google infrastructure
+gcloud compute instances create <VN_NAME> --machine-type n1-standard-2 --zone us-central1-c
+gcloud compute instances create gcelab2 --machine-type n1-standard-2 --zone $ZONE
+```
+
+**create VM's with startup script**
+```bash
+gcloud compute instances create www1 \
+  --image-family debian-9 \
+  --image-project debian-cloud \
+  --zone us-central1-a \
+  --tags network-lb-tag \
+  --metadata startup-script="#! /bin/bash
+    sudo apt-get update
+    sudo apt-get install apache2 -y
+    sudo service apache2 restart
+    echo '<!doctype html><html><body><h1>www1</h1></body></html>' | tee /var/www/html/index.html"
+```
+
+**ssh into machine**
+```bash
+gcloud compute ssh <VM_NAME> --zone us-central1-c
+```
+
+***
+
+## GKE (K8s Engine)
+
+**Create k8s cluster**
 
 ```bash
+## K8s environment consists of multiple machines (Compute Engine instances) grouped to form a container cluster
+gcloud container clusters create [CLUSTER-NAME]
+
 gcloud container clusters create hello-world \
                 --num-nodes 2 \
                 --machine-type n1-standard-1 \
                 --zone us-central1-a
 ```
 
-### list k8s cluster
+**List k8s cluster**
 ```bash
 gcloud container clusters list
 ```
+**Fetch cluster auth data for kubeconfig**
+```bash
+gcloud container clusters get-credentials [CLUSTER-NAME]
+```
 
-###  Create deployment:
+**Create deployment object for deploying stateless applications**
 ```bash
 kubectl create deployment hello-node \
     --image=gcr.io/PROJECT_ID/IMAGE_NAME:TAG
 
+kubectl create deployment hello-server --image=gcr.io/google-samples/hello-app:1.0
 ```
 
-### Create service:
+**Create service**
 ```bash
 kubectl expose deployment hello-node --type="LoadBalancer" --port=8080
 
 ```
 
-### Create deployment and service imperative:
+**Create deployment and service imperative**
 ```bash
 kubectl create -f deployment.yaml
 kubectl create -f service.yaml
 ```
 
-###  Get external IP, nodes, pods
+**Get external IP, nodes, pods**
 ```bash
 
-kubectl get service
-kubectl get deployments
-kubectl get nodes
+kkubectl cluster-info
 kubectl get pods
+kubectl get svc
+kubectl get replicasets
+kubectl get deployments
+
+# check pod running images:
 kubectl get pods -o=jsonpath='{range .items[*]}{"\n"}{.metadata.name}{":\t"}{range .spec.containers[*]}{.image}{", "}{end}{end}' |sort
+
 ```
 
