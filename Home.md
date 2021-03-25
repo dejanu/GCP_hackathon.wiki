@@ -1,4 +1,8 @@
-Welcome to the GCP_notes wiki!
+GCP cheatsheet
+
+**gcloud SDK**
+```bash
+
 
 
 ### list/set gcp project:
