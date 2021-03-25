@@ -108,6 +108,16 @@ kubectl create -f deployment.yaml
 kubectl create -f service.yaml
 ```
 
+**Delete deployment**
+```bash
+gcloud deployment-manager deployments delete <DEPLOYMENT_NAME> --delete-policy=DELETE
+```
+
+**Restart deployment**
+```bash
+kubectl rollout restart deployment/<DEPLOYMENT_NAME>
+```
+
 **Get external IP, nodes, pods**
 ```bash
 
