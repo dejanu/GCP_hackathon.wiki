@@ -154,8 +154,11 @@ gcloud source repos create sample-app
 ```bash
 #App Engine standard environment is based on container instances (preconfigured with one of several available runtimes Java 7, Java 8, Python 2.7, Go and PHP)) running on Google's infrastructure.
 ```
-Deploy https://github.com/GoogleCloudPlatform/golang-samples/tree/master/appengine/go11x/helloworld to app Engine
+**Deploy https://github.com/GoogleCloudPlatform/golang-samples/tree/master/appengine/go11x/helloworld to app Engine**
 ```bash
 gcloud components install app-engine-go
 gcloud app deploy
+
+# launch browser
+gcloud app browse
 ```
