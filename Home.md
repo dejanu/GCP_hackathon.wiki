@@ -118,6 +118,12 @@ gcloud deployment-manager deployments delete <DEPLOYMENT_NAME> --delete-policy=D
 kubectl rollout restart deployment/<DEPLOYMENT_NAME>
 ```
 
+**Run a particular image in a pod**
+```bash
+
+kubectl run <CONTAINER_NAME> --image=<IMAGE_NAME> 
+
+```
 **Get external IP, nodes, pods**
 ```bash
 
